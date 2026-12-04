@@ -14,11 +14,7 @@ public class Reserva {
     private final LocalDate fechaReserva;
 
     public Reserva(Cliente cliente, Habitacion habitacion, LocalDate fechaReserva) {
-        if (cliente == null || habitacion == null || fechaReserva == null) {
-            throw new IllegalArgumentException(MSG_DATOS_REQUERIDOS);
-        }
-
-        if (!fechaReserva.isAfter(LocalDate.now())) {
+        if (fechaReserva.isBefore(LocalDate.now())) {
             throw new IllegalArgumentException(MSG_FECHA_INVALIDA);
         }
 
