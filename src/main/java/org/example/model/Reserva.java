@@ -40,7 +40,7 @@ public class Reserva {
     }
 
     public String getMensajeConfirmacion() {
-        return null;
+        return MSG_EXITO;
     }
 
     @Override
