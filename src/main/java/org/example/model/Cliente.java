@@ -11,6 +11,14 @@ public class Cliente {
 
     public Cliente(String nombre) {
 
+        String limpio = nombre.trim();
+        long cantidadLetras = limpio.chars()
+                .filter(Character::isLetter)
+                .count();
+
+        if (cantidadLetras < 4) {
+            throw new IllegalArgumentException(MSG_NOMBRE_CORTO);
+        }
         this.nombre = nombre.trim();
     }
 
