@@ -14,7 +14,7 @@ public class Cliente {
         if (contarLetras(nombreNormalizado) < MINIMO_CARACTERES_ALFABETICOS) {
             throw new IllegalArgumentException(MSG_NOMBRE_CORTO);
         }
-        this.nombre = nombre.trim();
+        this.nombre = nombreNormalizado;
     }
 
     private long contarLetras(String texto) {
