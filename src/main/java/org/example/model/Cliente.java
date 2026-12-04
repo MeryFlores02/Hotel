@@ -11,7 +11,7 @@ public class Cliente {
 
     public Cliente(String nombre) {
 
-        if (nombre == null || nombre.isBlank()) {
+        if (esTextoVacio(nombre)) {
             throw new IllegalArgumentException(MSG_DATOS_REQUERIDOS);
         }
 
@@ -21,6 +21,10 @@ public class Cliente {
         }
 
         this.nombre = nombreNormalizado;
+    }
+
+    private boolean esTextoVacio(String valor) {
+        return valor == null || valor.isBlank();
     }
 
     private long contarLetras(String texto) {
