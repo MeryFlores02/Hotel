@@ -14,7 +14,7 @@ public class Reserva {
     private final LocalDate fechaReserva;
 
     public Reserva(Cliente cliente, Habitacion habitacion, LocalDate fechaReserva) {
-        if (fechaReserva.isBefore(LocalDate.now())) {
+        if (!fechaReserva.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException(MSG_FECHA_INVALIDA);
         }
 
