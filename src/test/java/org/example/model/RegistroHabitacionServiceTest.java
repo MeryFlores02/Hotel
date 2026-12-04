@@ -20,7 +20,7 @@ class RegistroHabitacionServiceTest {
     @Test
     @DisplayName("1. Número de habitación inválido")
     void shouldReturnInvalidRoomMessage() {
-        String resultado = service.registrar("401", "Carlos", LocalDate.now().plusDays(2));
+        String resultado = service.registrar("401", "Nancy", LocalDate.now().plusDays(2));
         assertEquals("Ingrese una habitación valida", resultado);
     }
 

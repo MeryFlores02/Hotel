@@ -10,16 +10,7 @@ public class Habitacion {
     private final String numero;
 
     public Habitacion(String numero) {
-        if (numero == null || numero.isBlank()) {
-            throw new IllegalArgumentException(MSG_DATOS_REQUERIDOS);
-        }
-
-        String limpio = numero.trim();
-        if (!limpio.matches("[1-3][0-9]{2}")) {
-            throw new IllegalArgumentException(MSG_HABITACION_INVALIDA);
-        }
-
-        this.numero = limpio;
+        this.numero = numero.trim();
     }
 
     public String getNumero() {
