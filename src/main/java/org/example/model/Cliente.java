@@ -10,18 +10,6 @@ public class Cliente {
     private final String nombre;
 
     public Cliente(String nombre) {
-        if (nombre == null || nombre.isBlank()) {
-            throw new IllegalArgumentException(MSG_DATOS_REQUERIDOS);
-        }
-
-        long cantidadLetras = nombre.trim()
-                .chars()
-                .filter(Character::isLetter)
-                .count();
-
-        if (cantidadLetras < 4) {
-            throw new IllegalArgumentException(MSG_NOMBRE_CORTO);
-        }
 
         this.nombre = nombre.trim();
     }
