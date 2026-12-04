@@ -4,17 +4,21 @@ import java.util.Objects;
 
 public class Habitacion {
 
-    public static final String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos requeridos";
     public static final String MSG_HABITACION_INVALIDA = "Ingrese una habitación valida";
+    private static final String PATRON_HABITACION = "[1-3][0-9]{2}";
 
     private final String numero;
 
     public Habitacion(String numero) {
-        String limpio = numero.trim();
-        if (!limpio.matches("[1-3][0-9]{2}")) {
+        String numeroNormalizado = numero.trim();
+        if (!esNumeroValido(numeroNormalizado)) {
             throw new IllegalArgumentException(MSG_HABITACION_INVALIDA);
         }
-        this.numero = limpio;
+        this.numero = numeroNormalizado;
+    }
+
+    private boolean esNumeroValido(String valor) {
+        return valor.matches(PATRON_HABITACION);
     }
 
     public String getNumero() {
