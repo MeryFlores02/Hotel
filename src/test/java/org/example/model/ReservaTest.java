@@ -16,7 +16,7 @@ class ReservaTest {
     void shouldCreateValidReservationWhenDateIsAfterToday() {
         Cliente cliente = new Cliente("Carlos");
         Habitacion habitacion = new Habitacion("101");
-        LocalDate fechaFutura = LocalDate.now().plusDays(2);
+        LocalDate fechaFutura = crearFechaFutura();
 
         Reserva reserva = new Reserva(cliente, habitacion, fechaFutura);
 
@@ -25,6 +25,10 @@ class ReservaTest {
         assertEquals(habitacion, reserva.getHabitacion());
         assertEquals(fechaFutura, reserva.getFechaReserva());
         assertEquals("El registro ha sido exitoso", reserva.getMensajeConfirmacion());
+    }
+
+    private LocalDate crearFechaFutura() {
+        return LocalDate.now().plusDays(2);
     }
 
     @Test
