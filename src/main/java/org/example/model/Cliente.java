@@ -4,22 +4,23 @@ import java.util.Objects;
 
 public class Cliente {
 
-    public static final String MSG_DATOS_REQUERIDOS = "Debe ingresar los datos requeridos";
     public static final String MSG_NOMBRE_CORTO = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
-
+    private static final int MINIMO_CARACTERES_ALFABETICOS = 4;
     private final String nombre;
 
     public Cliente(String nombre) {
 
-        String limpio = nombre.trim();
-        long cantidadLetras = limpio.chars()
-                .filter(Character::isLetter)
-                .count();
-
-        if (cantidadLetras < 4) {
+        String nombreNormalizado = nombre.trim();
+        if (contarLetras(nombreNormalizado) < MINIMO_CARACTERES_ALFABETICOS) {
             throw new IllegalArgumentException(MSG_NOMBRE_CORTO);
         }
         this.nombre = nombre.trim();
+    }
+
+    private long contarLetras(String texto) {
+        return texto.chars()
+                .filter(Character::isLetter)
+                .count();
     }
 
     public String getNombre() {
