@@ -14,13 +14,17 @@ public class Reserva {
     private final LocalDate fechaReserva;
 
     public Reserva(Cliente cliente, Habitacion habitacion, LocalDate fechaReserva) {
-        if (!fechaReserva.isAfter(LocalDate.now())) {
+        if (!esFechaValida(fechaReserva)) {
             throw new IllegalArgumentException(MSG_FECHA_INVALIDA);
         }
 
         this.cliente = cliente;
         this.habitacion = habitacion;
         this.fechaReserva = fechaReserva;
+    }
+
+    private boolean esFechaValida(LocalDate fecha) {
+        return fecha.isAfter(LocalDate.now());
     }
 
     public Cliente getCliente() {
